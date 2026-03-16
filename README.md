@@ -103,6 +103,48 @@ capacity_cols = [col for col in shelters.columns if '收容' in col or '容量' 
 - Handle missing capacity data with median imputation
 - Record data cleaning statistics for audit trail
 
+### AI Diagnostic Log (Final Session)
+#### 6. **Chinese Font Display Issues**
+**Problem**: Matplotlib charts showing squares instead of Chinese characters
+**Root Cause**: Font configuration not properly set for Chinese rendering
+**Solution Applied**:
+```python
+# 設定字體為微軟正黑體，以支援繁體中文顯示
+plt.rcParams['font.sans-serif'] = ['Microsoft JhengHei'] 
+# 解決更改字體後，坐標軸負號 (-) 無法正常顯示的問題
+plt.rcParams['axes.unicode_minus'] = False
+```
+**Result**: Chinese township names now display correctly in all charts
+
+#### 7. **Execution Order Issues**
+**Problem**: `NameError: name 'rivers' is not defined` when running "Run All"
+**Root Cause**: Cells executed out of sequence, variable dependencies broken
+**Solution**: Added emergency reload checks and removed duplicate cells
+**Lesson**: Always ensure notebook can be executed sequentially
+
+#### 8. **CSV Encoding Detection**
+**Problem**: Shelter data showing garbled Chinese characters
+**Solution**: Multi-encoding fallback system (UTF-8 → Big5 → CP950 → GBK → Latin1)
+**Result**: Robust data loading regardless of source encoding
+
+---
+
+## 📋 5. 交付清單 (Deliverables)
+
+### ✅ **Completed Deliverables:**
+
+1. **GitHub Repo URL**: https://github.com/JLo374/ARIA-Flood-Risk-Assessment
+2. **`ARIA.ipynb`** — 完整分析 Notebook（含 Markdown 說明）
+3. **`shelter_risk_audit.json`** — 避難所風險清單（含 shelter_id、name、risk_level、capacity）
+4. **`ARIA_analysis_charts.png`** — 靜態風險地圖和統計圖表
+5. **`README.md`** — 包含 AI 診斷日誌（本文件）
+
+### 📁 **Additional Generated Files:**
+- `ARIA_risk_map.html` — 互動式風險地圖
+- `township_reference.txt` — 鄉鎮中英文名稱對照
+- `top_10_high_risk_townships.csv` — 高風險鄉鎮排名
+- Multiple individual chart files for detailed analysis
+
 ---
 
 ## 🚀 Quick Start
